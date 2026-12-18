@@ -38,8 +38,8 @@ def renewal_coefficients():
     irr = [0] * (N + 1)
     for n in range(1, N + 1):
         irr[n] = H[n] - 2 * sum(irr[k] * H[n - k] for k in range(1, n))
-        if irr[n] < 0:
-            raise AssertionError("negative renewal coefficient at n=%d" % n)
+        if irr[n] <= 0:
+            raise AssertionError("non-positive renewal coefficient at n=%d" % n)
     for n in range(1, N + 1):
         if H[n] != irr[n] + 2 * sum(irr[k] * H[n - k] for k in range(1, n)):
             raise AssertionError("renewal recurrence failed at n=%d" % n)
